@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان أونلاين</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="exam">
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="chapter.html#ch1">→ الباب</a>
+    <span class="top-title"></span>
+  </div>
+</header>
+<main class="wrap">
+  <div id="exam-head" class="exam-head"></div>
+  <div class="modes">
+    <button type="button" class="mode on" data-mode="all">كل الأسئلة في صفحة واحدة</button>
+    <button type="button" class="mode" data-mode="one">سؤال سؤال</button>
+  </div>
+  <div id="progress"></div>
+  <div id="page"></div>
+</main>
+<div class="bar-fixed" id="bar">
+  <div class="bar-in">
+    <span class="count" id="bar-count"></span>
+    <button type="button" class="btn orange" id="submit">سلّم</button>
+  </div>
+</div>
+<script src="data/ch1.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
