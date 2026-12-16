@@ -141,6 +141,11 @@ body {
 .about-role { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.7; }
 .about-text { font-size: 14px; line-height: 1.9; margin: 0; color: var(--ink); }
 
+/* كارت الملخص الشامل */
+.feat { background: linear-gradient(160deg, #0f5566 0%, #17697f 100%); border: 0; color: #fff; }
+.feat-title { font-family: "Kufi", "Noto Kufi Arabic", sans-serif; font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.feat-sub { font-size: 13px; color: #cfe6ea; margin: 0; }
+
 /* ---------- عناوين الأقسام ---------- */
 h2.sec {
   font-family: "Kufi", "Noto Kufi Arabic", sans-serif;
