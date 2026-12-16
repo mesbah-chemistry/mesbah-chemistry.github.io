@@ -61,6 +61,63 @@
     return null;
   }
 
+  /* يقبل "ch1" أو "ch1-azhar" ويرجّع الباب + المسار */
+  function parseChapter(id) {
+    var m = String(id || "").match(/^(ch[0-9]+)(?:-(general|azhar))?$/);
+    if (!m) return null;
+    var ch = chapterById(m[1]);
+    if (!ch) return null;
+    return { ch: ch, track: m[2] || "general" };
+  }
+
+  function trackName(track) {
+    return track === "azhar" ? "الثالث الثانوي الأزهري" : "الثالث الثانوي - الثانوية العامة";
+  }
+
+  function dlItem(title, sub, file, size) {
+    return '<a class="dl-item" href="' + encodeURI(file) + '" download>' +
+      '<span class="dl-ico">PDF</span>' +
+      "<span><span class=\"dl-name\">" + esc(title) + "</span>" +
+      '<span class="dl-sub">' + esc(sub) + " · " + kb(size) + "</span></span>" +
+      '<span class="dl-go">تحميل</span></a>';
+  }
+
+  function chapterCard(ch, track) {
+    var p = (ch.papers && ch.papers[track]) || {};
+    var tests = p.tests || [];
+    var exams = (track === "general" && ch.exams) ? ch.exams.length : 0;
+    var chips = "";
+    if (p.summary) chips += '<span class="chip">ملخص</span>';
+    if (tests.length) chips += '<span class="chip">' + (tests.length > 2 ? tests.length + " اختبارات" : "اختبارات") + "</span>";
+    if (exams) chips += '<span class="chip">امتحان أونلاين</span>';
+    if (!chips) chips = '<span class="chip soon">قريبًا</span>';
+    var meta = "صفحات الكتاب " + ch.pages;
+    var body =
+      '<div class="chap">' +
+      '<div class="num">' + ch.num + "</div>" +
+      '<div class="chap-body">' +
+      '<p class="chap-title">الباب ' + esc(ch.ord) + ": " + esc(ch.title) + "</p>" +
+      '<p class="chap-meta">' + esc(meta) + "</p>" +
+      '<div class="chips">' + chips + "</div></div></div>";
+    if (!p.summary && !tests.length && !exams) return '<div class="card">' + body + "</div>";
+    return '<a class="card link" href="chapter.html#' + esc(ch.id) + "-" + track + '">' + body + "</a>";
+  }
+
+  function trackSection(track, title, note) {
+    var html = '<h2 class="sec" id="' + track + '">' + esc(title) + "</h2>";
+    if (note) html += '<p class="sec-note">' + esc(note) + "</p>";
+    var feat = D.featured && D.featured[track];
+    if (feat) {
+      html += '<div class="card feat">' +
+        '<p class="feat-title">' + esc(feat.title) + "</p>" +
+        '<p class="feat-sub">' + esc(feat.sub || "") + " · " + kb(feat.size) + "</p>" +
+        '<a class="btn orange" style="margin-top:10px" href="' + encodeURI(feat.file) + '" download>تحميل الملخص الشامل</a>' +
+        "</div>";
+    }
+    D.chapters.forEach(function (ch) { html += chapterCard(ch, track); });
+    return html;
+  }
+
   /* ---------- الرئيسية ---------- */
 
   function renderHome() {
@@ -83,7 +140,7 @@
       var ready = g.ready;
       var tag = ready ? "a" : "div";
       html += "<" + tag + ' class="grade ' + (ready ? "ready" : "soon") + '"' +
-        (ready ? ' href="#chapters"' : "") + ">" +
+        (ready ? ' href="#' + esc(g.anchor || "chapters") + '"' : "") + ">" +
         '<div><div class="gname">' + esc(g.name) + "</div>" +
         '<div class="gsub">' + (ready ? "الملخصات والاختبارات متاحة" : "قيد الإعداد") + "</div></div>" +
         (ready ? '<span class="go">استعرض الأبواب</span>' : '<span class="badge-soon">قريبًا</span>') +
@@ -91,34 +148,8 @@
     });
     html += "</div>";
 
-    html += '<h2 class="sec" id="chapters">أبواب المنهج</h2>' +
-      '<p class="sec-note">' + esc(D.grades[0].name) + "</p>";
-    D.chapters.forEach(function (ch) {
-      var ready = ch.status === "ready";
-      var summaryOnly = ch.status === "summary";
-      var exams = ready ? ch.exams.length : 0;
-      var meta = ready
-        ? '<p class="chap-meta">صفحات الكتاب ' + esc(ch.pages) + " · " + exams + " اختبارات أونلاين</p>"
-        : summaryOnly
-          ? '<p class="chap-meta">صفحات الكتاب ' + esc(ch.pages) + " · الملخص متاح · الاختبارات قريبًا</p>"
-          : '<p class="chap-meta">لم يُضف بعد</p>';
-      var chips = ready
-        ? '<span class="chip">ملخص</span><span class="chip">أوراق اختبارات</span><span class="chip">امتحان أونلاين</span>'
-        : summaryOnly
-          ? '<span class="chip">ملخص</span><span class="chip soon">الاختبارات قريبًا</span>'
-          : '<span class="chip soon">قريبًا</span>';
-      var body =
-        '<div class="chap">' +
-        '<div class="num">' + ch.num + "</div>" +
-        '<div class="chap-body">' +
-        '<p class="chap-title">الباب ' + esc(ch.ord) + ": " + esc(ch.title) + "</p>" +
-        meta +
-        '<div class="chips">' + chips + "</div></div></div>";
-
-      html += (ready || summaryOnly)
-        ? '<a class="card link" href="chapter.html#' + esc(ch.id) + '">' + body + "</a>"
-        : '<div class="card">' + body + "</div>";
-    });
+    html += trackSection("general", "الثالث الثانوي - الثانوية العامة", "ملخص كل باب + أوراق اختباراته + الاختبار الشامل");
+    html += trackSection("azhar", "الثالث الثانوي الأزهري", "أوراق اختبارات الأبواب الخمسة + اختبار لكل درس في الباب الخامس + الاختبار الشامل");
 
     html += '<h2 class="sec">عن الأستاذ</h2>' +
       '<div class="about card">' +
@@ -137,42 +168,33 @@
 
   function renderChapter() {
     var p = params();
-    var ch = chapterById(p.ch) || chapterById("ch1");
+    var parsed = parseChapter(p.ch) || parseChapter("ch1-general");
+    var ch = parsed.ch, track = parsed.track;
     var s = D.site;
     var host = $("#page");
+    var papers = (ch.papers && ch.papers[track]) || {};
+    var tests = papers.tests || [];
+    var exams = (track === "general" && ch.exams) ? ch.exams : [];
+
     $(".top-title").textContent = "الباب " + ch.ord;
     document.title = "الباب " + ch.ord + ": " + ch.title;
 
-    if (ch.status !== "ready" && ch.status !== "summary") {
-      host.innerHTML = '<div class="exam-head"><h1>الباب ' + esc(ch.ord) + ": " + esc(ch.title) + "</h1>" +
-        '<p>هذا الباب قيد الإعداد وسيُضاف قريبًا.</p></div>' +
-        '<div class="card"><p style="margin:0">العمل جارٍ على ملخصات الباب وأوراق اختباراته، وسيظهر هنا تلقائيًا بعد إضافته.</p></div>' +
-        '<div class="foot">' + esc(s.byline) + "</div>";
-      return;
-    }
-
     var html = '<div class="exam-head"><h1>الباب ' + esc(ch.ord) + ": " + esc(ch.title) + "</h1>" +
-      '<p>صفحات الكتاب ' + esc(ch.pages) + "</p></div>";
+      "<p>" + esc(trackName(track)) + " · صفحات الكتاب " + esc(ch.pages) + "</p></div>";
 
-    html += '<h2 class="sec">ملفات الباب</h2><div class="dl">' +
-      '<a class="dl-item" href="' + encodeURI(ch.summaryFile) + '" download>' +
-      '<span class="dl-ico">PDF</span>' +
-      "<span><span class=\"dl-name\">ملخص الباب (نسخة الطالب)</span>" +
-      '<span class="dl-sub">مراجعة مركزة للباب · ' + kb(ch.summarySize) + "</span></span>" +
-      '<span class="dl-go">تحميل</span></a>';
-    if (ch.status === "ready" && ch.testsFile) {
-      html += '<a class="dl-item" href="' + encodeURI(ch.testsFile) + '" download>' +
-        '<span class="dl-ico">PDF</span>' +
-        "<span><span class=\"dl-name\">أوراق الاختبارات (نسخة الطالب)</span>" +
-        '<span class="dl-sub">اختباران على نمط ورقة الوزارة · ' + kb(ch.testsSize) + "</span></span>" +
-        '<span class="dl-go">تحميل</span></a>';
-    }
-    html += "</div>";
+    var items = "";
+    if (papers.summary) items += dlItem(papers.summary.title || "ملخص الباب (نسخة الطالب)", papers.summary.sub || "", papers.summary.file, papers.summary.size);
+    tests.forEach(function (t) {
+      items += dlItem(t.title, t.sub || "", t.file, t.size);
+    });
+    html += '<h2 class="sec">ملفات الباب</h2>';
+    if (items) html += '<div class="dl">' + items + "</div>";
+    else html += '<div class="card"><p style="margin:0">لا توجد ملفات لهذا الباب في هذا القسم بعد.</p></div>';
 
-    if (ch.status === "ready" && ch.exams && ch.exams.length) {
+    if (exams.length) {
       html += '<h2 class="sec">امتحن أونلاين</h2>' +
         '<p class="sec-note">الاختيار من متعدد يُصحَّح فور التسليم، والمقالي يظهر نموذج إجابته. لا تُرسل إجاباتك إلى أي مكان.</p>';
-      ch.exams.forEach(function (ex, i) {
+      exams.forEach(function (ex, i) {
         html += '<div class="card"><div class="chap">' +
           '<div class="num">' + (i + 1) + "</div>" +
           '<div class="chap-body">' +
@@ -181,12 +203,9 @@
           '<div class="chips"><a class="btn" style="margin-top:10px" href="exam.html#' + esc(ch.id) + "/" + esc(ex.id) + '">امتحن أونلاين</a></div>' +
           "</div></div></div>";
       });
-    } else {
-      html += '<h2 class="sec">امتحن أونلاين</h2>' +
-        '<div class="card"><p style="margin:0"><b>الاختبارات قريبًا.</b> العمل جارٍ على أوراق اختبارات هذا الباب والامتحان الأونلاين، وسيظهران هنا تلقائيًا بعد إضافتهما. الملخص متاح للتحميل من أعلى الصفحة.</p></div>';
     }
 
-    if (ch.sections && ch.sections.length) {
+    if (ch.sections && ch.sections.length && track === "general") {
       html += '<h2 class="sec">محتوى الباب</h2><div class="card"><ol style="margin:0;padding-inline-start:22px">';
       ch.sections.forEach(function (x) { html += "<li>" + fmt(x) + "</li>"; });
       html += "</ol></div>";
