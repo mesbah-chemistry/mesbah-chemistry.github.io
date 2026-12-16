@@ -88,7 +88,6 @@
     var exams = (track === "general" && ch.exams) ? ch.exams.length : 0;
     var chips = "";
     if (p.summary) chips += '<span class="chip">ملخص</span>';
-    if (p.extras && p.extras.length) chips += '<span class="chip">ورقة إضافية</span>';
     if (tests.length) chips += '<span class="chip">' + (tests.length > 2 ? tests.length + " اختبارات" : "اختبارات") + "</span>";
     if (exams) chips += '<span class="chip">امتحان أونلاين</span>';
     if (!chips) chips = '<span class="chip soon">قريبًا</span>';
@@ -117,16 +116,6 @@
     }
     D.chapters.forEach(function (ch) {
       html += chapterCard(ch, track);
-      var ex = (ch.papers && ch.papers[track] && ch.papers[track].extras) || [];
-      ex.forEach(function (d) {
-        html += '<div class="card"><div class="chap">' +
-          '<div class="num">ورقة</div>' +
-          '<div class="chap-body">' +
-          '<p class="chap-title">' + esc(d.title) + "</p>" +
-          '<p class="chap-meta">' + esc(d.sub || "") + " · " + kb(d.size) + "</p>" +
-          '<div class="chips"><a class="btn" style="margin-top:10px" href="' + encodeURI(d.file) + '" download>تحميل الورقة</a></div>' +
-          "</div></div></div>";
-      });
     });
     return html;
   }
@@ -199,9 +188,6 @@
     if (papers.summary) items += dlItem(papers.summary.title || "ملخص الباب (نسخة الطالب)", papers.summary.sub || "", papers.summary.file, papers.summary.size);
     tests.forEach(function (t) {
       items += dlItem(t.title, t.sub || "", t.file, t.size);
-    });
-    (papers.extras || []).forEach(function (d) {
-      items += dlItem(d.title, d.sub || "", d.file, d.size);
     });
     html += '<h2 class="sec">ملفات الباب</h2>';
     if (items) html += '<div class="dl">' + items + "</div>";
