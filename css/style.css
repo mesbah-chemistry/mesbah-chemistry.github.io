@@ -1,0 +1,367 @@
+/* موقع الكيمياء — الأستاذ مصباح الصعيدي
+   ألوان هادئة تناسب مدرسة: أخضر مزرق + لمسة برتقالي */
+
+@font-face {
+  font-family: "Naskh";
+  src: url("../assets/fonts/naskh-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Naskh";
+  src: url("../assets/fonts/naskh-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("../assets/fonts/kufi-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("../assets/fonts/kufi-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --teal: #0f5566;
+  --teal-2: #12657d;
+  --teal-3: #2a8ea2;
+  --tint: #eaf3f5;
+  --tint-2: #d8e9ec;
+  --orange: #c9762b;
+  --ink: #1d3a41;
+  --muted: #5d7883;
+  --bg: #f5f8f8;
+  --card: #ffffff;
+  --line: #dde8ea;
+  --ok: #1c7a56;
+  --ok-bg: #e8f5ef;
+  --bad: #b13a32;
+  --bad-bg: #fbeceb;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(15, 85, 102, .06), 0 6px 18px rgba(15, 85, 102, .06);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Naskh", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--ink);
+  background: var(--bg);
+  direction: rtl;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 96px; }
+
+/* ---------- ترويسة ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(245, 248, 248, .94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  max-width: 720px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.back {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--teal);
+  font-size: 15px; font-weight: 700;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: #fff;
+}
+.back:hover { background: var(--tint); }
+.top-title { font-size: 15px; color: var(--muted); margin-inline-start: auto; }
+
+/* ---------- الغلاف ---------- */
+.hero {
+  margin: 18px 0 22px;
+  background: linear-gradient(160deg, #0f5566 0%, #17697f 60%, #1d7d8d 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 26px 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute; inset-inline-start: -40px; bottom: -60px;
+  width: 190px; height: 190px; border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+}
+.hero .kicker {
+  font-size: 14px; letter-spacing: .2px;
+  color: #cfe6ea; margin: 0 0 10px;
+}
+.hero h1 {
+  font-family: "Kufi", "Noto Kufi Arabic", sans-serif;
+  font-size: 25px; line-height: 1.6; margin: 0 0 4px; font-weight: 600;
+}
+.hero .role { font-size: 15px; color: #bfdde3; margin: 0 0 16px; }
+.hero .rule { width: 64px; height: 4px; background: var(--orange); border-radius: 3px; margin: 0 0 16px; }
+.hero .school { font-size: 16px; margin: 0; }
+.hero .admin { font-size: 14px; color: #c6e0e6; margin: 2px 0 0; }
+
+/* صورة الأستاذ في أعلى الرئيسية: بعرض الكارت على الموبايل، وبنسبتها الأصلية بدون تمطيط */
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 16px;
+  margin: 0 0 18px;
+  background: #0d4653;
+}
+
+/* كارت «عن الأستاذ» */
+.about { display: flex; gap: 14px; align-items: flex-start; }
+.about-photo {
+  width: 84px; height: 84px; flex: 0 0 auto;
+  border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--tint);
+}
+.about-body { min-width: 0; }
+.about-name {
+  font-family: "Kufi", "Noto Kufi Arabic", sans-serif;
+  font-size: 16px; font-weight: 600; color: var(--teal); margin: 0 0 3px;
+}
+.about-role { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.7; }
+.about-text { font-size: 14px; line-height: 1.9; margin: 0; color: var(--ink); }
+
+/* ---------- عناوين الأقسام ---------- */
+h2.sec {
+  font-family: "Kufi", "Noto Kufi Arabic", sans-serif;
+  font-size: 18px; font-weight: 600; color: var(--teal);
+  margin: 28px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+h2.sec::before {
+  content: ""; width: 6px; height: 20px; border-radius: 3px;
+  background: var(--orange); display: inline-block;
+}
+.sec-note { font-size: 14px; color: var(--muted); margin: -6px 0 12px; }
+
+/* ---------- بطاقات ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.card.link { display: block; text-decoration: none; color: inherit; }
+.card.link:hover { border-color: var(--teal-3); }
+
+.grades { display: grid; gap: 10px; }
+.grade {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow);
+}
+.grade.ready { border-color: var(--tint-2); background: linear-gradient(180deg, #fff, #f7fcfc); }
+.grade .gname { font-weight: 700; }
+.grade .gsub { font-size: 13px; color: var(--muted); }
+.grade .go { margin-inline-start: auto; color: var(--teal); font-weight: 700; font-size: 14px; }
+.grade.soon { opacity: .62; }
+.badge-soon {
+  font-size: 12px; padding: 2px 10px; border-radius: 999px;
+  background: var(--tint); color: var(--teal-2); font-weight: 700;
+}
+
+/* بطاقة الباب */
+.chap { display: flex; gap: 14px; align-items: flex-start; }
+.num {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+  background: var(--tint); color: var(--teal);
+  font-family: "Kufi", sans-serif; font-weight: 600; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.chap-body { flex: 1 1 auto; min-width: 0; }
+.chap-title { font-weight: 700; font-size: 17px; margin: 0; }
+.chap-meta { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  font-size: 13px; padding: 3px 10px; border-radius: 999px;
+  background: #f2f7f8; color: var(--teal-2); border: 1px solid var(--line);
+}
+.chip.soon { color: var(--muted); background: #f7f8f8; }
+
+/* ---------- أزرار ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: inherit; font-size: 16px; font-weight: 700;
+  padding: 12px 18px; border-radius: 12px; border: 1px solid transparent;
+  background: var(--teal); color: #fff; text-decoration: none;
+  cursor: pointer; transition: background .15s ease, transform .05s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:hover { background: var(--teal-2); }
+.btn.ghost { background: #fff; color: var(--teal); border-color: var(--tint-2); }
+.btn.ghost:hover { background: var(--tint); }
+.btn.orange { background: var(--orange); }
+.btn.orange:hover { background: #b8691f; }
+.btn.block { width: 100%; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- تحميل الملفات ---------- */
+.dl { display: grid; gap: 10px; }
+.dl-item {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+}
+.dl-item:hover { border-color: var(--teal-3); }
+.dl-ico {
+  width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto;
+  background: var(--bad-bg); color: var(--bad);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+.dl-name { font-weight: 700; display: block; }
+.dl-sub { font-size: 13px; color: var(--muted); display: block; }
+.dl-go { margin-inline-start: auto; color: var(--teal); font-weight: 700; font-size: 14px; }
+
+/* ---------- الامتحان ---------- */
+.exam-head { margin: 16px 0 8px; }
+.exam-head h1 {
+  font-family: "Kufi", sans-serif; font-size: 21px; font-weight: 600;
+  color: var(--teal); margin: 0 0 4px;
+}
+.exam-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.modes { display: flex; gap: 8px; margin: 14px 0 6px; }
+.mode {
+  flex: 1 1 0; text-align: center; padding: 10px 8px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; color: var(--muted);
+  font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.mode.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.progress { margin: 12px 0 4px; }
+.progress .bar { height: 8px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
+.progress .bar span { display: block; height: 100%; background: var(--teal-3); width: 0; transition: width .2s ease; }
+.progress .txt { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.q {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.q-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.q-n {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px;
+  background: var(--teal); color: #fff; font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.q-stem { font-size: 17px; font-weight: 700; margin: 0; line-height: 1.85; }
+.q-fig { display: block; width: 100%; height: auto; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: zoom-in; }
+.fig-hint { font-size: 12px; color: var(--muted); margin: -6px 0 10px; }
+
+/* تكبير الشكل */
+.lb { position: fixed; inset: 0; z-index: 60; background: #0b2a31; display: none; align-items: center; justify-content: center; padding: 12px; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 90vh; width: auto; height: auto; background: #fff; border-radius: 10px; }
+.lb .close { position: absolute; top: 10px; inset-inline-start: 10px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; color: var(--teal); font-size: 22px; font-weight: 700; cursor: pointer; }
+
+table.data { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 14px; }
+table.data th, table.data td { border: 1px solid var(--line); padding: 7px 9px; text-align: right; vertical-align: top; }
+table.data th { background: var(--tint); color: var(--teal); font-weight: 700; }
+
+.opts { display: grid; gap: 8px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  width: 100%; text-align: right; font-family: inherit; font-size: 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 12px; cursor: pointer; color: var(--ink); line-height: 1.8;
+}
+.opt:hover { border-color: var(--teal-3); background: #fbfefe; }
+.opt .lt {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--tint-2); color: var(--teal-2); font-weight: 700;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  background: #f4fafb;
+}
+.opt.sel { border-color: var(--teal); background: var(--tint); }
+.opt.sel .lt { background: var(--teal); color: #fff; border-color: var(--teal); }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.right .lt { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .lt { background: var(--bad); color: #fff; border-color: var(--bad); }
+.opt:disabled { cursor: default; }
+
+.why {
+  margin-top: 10px; font-size: 15px; line-height: 1.85;
+  background: #f3f9fa; border: 1px solid var(--tint-2); border-radius: 12px;
+  padding: 10px 12px;
+}
+.why b { color: var(--teal); }
+.note-box {
+  margin-top: 10px; font-size: 14px; background: #fff8ef;
+  border: 1px solid #f0dcbf; border-radius: 12px; padding: 10px 12px; color: #7a5320;
+}
+
+/* مقالي */
+.essay { border-inline-start: 4px solid var(--orange); }
+.part { margin-top: 10px; }
+.part-q { font-weight: 700; }
+textarea.ans {
+  width: 100%; min-height: 84px; margin-top: 6px; padding: 10px;
+  font-family: inherit; font-size: 15px; line-height: 1.8; color: var(--ink);
+  border: 1px dashed var(--tint-2); border-radius: 12px; background: #fcfefe; resize: vertical;
+}
+.model {
+  margin-top: 10px; background: #fff8ef; border: 1px solid #f0dcbf;
+  border-radius: 12px; padding: 12px;
+}
+.model .lbl { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+.model .val { white-space: pre-line; font-size: 15px; line-height: 1.9; }
+
+/* شريط التسليم */
+.bar-fixed {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.bar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.bar-in .count { font-size: 14px; color: var(--muted); }
+.bar-in .btn { margin-inline-start: auto; }
+
+/* النتيجة */
+.result {
+  background: #fff; border: 1px solid var(--tint-2); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); margin: 14px 0 6px; text-align: center;
+}
+.score {
+  font-family: "Kufi", sans-serif; font-size: 40px; font-weight: 600;
+  color: var(--teal); line-height: 1.2;
+}
+.score small { font-size: 18px; color: var(--muted); }
+.result .msg { font-weight: 700; margin: 4px 0 10px; }
+.stats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
+.stat { padding: 5px 12px; border-radius: 999px; background: var(--tint); color: var(--teal-2); font-weight: 700; }
+.stat.ok { background: var(--ok-bg); color: var(--ok); }
+.stat.bad { background: var(--bad-bg); color: var(--bad); }
+.result .acts { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+
+.foot {
+  margin: 28px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted); text-align: center; line-height: 1.8;
+}
+
+@media (min-width: 640px) {
+  .grades { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 28px; }
+  .hero-photo { max-width: 460px; max-height: none; height: auto; margin: 0 auto 20px; }
+}
