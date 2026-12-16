@@ -37,9 +37,9 @@
    "pages": "من 10 إلى 23",
    "status": "ready",
    "summaryFile": "assets/papers/ملخص-الباب-الأول-نسخة-الطالب.pdf",
-   "summarySize": 333161,
+   "summarySize": 327378,
    "testsFile": "assets/papers/اختبارات-الباب-الأول-نسخة-الطالب.pdf",
-   "testsSize": 381294,
+   "testsSize": 381576,
    "sections": [
     "موقع العناصر الانتقالية وتقسيمها",
     "التركيب الإلكتروني وحالات التأكسد",
@@ -1279,7 +1279,7 @@
    "pages": "من 24 إلى 43",
    "status": "summary",
    "summaryFile": "assets/papers/ملخص-الباب-الثاني-نسخة-الطالب.pdf",
-   "summarySize": 257726
+   "summarySize": 257755
   },
   {
    "id": "ch3",
@@ -1309,7 +1309,7 @@
    "pages": "من 103 إلى 187",
    "status": "summary",
    "summaryFile": "assets/papers/ملخص-الباب-الخامس-نسخة-الطالب.pdf",
-   "summarySize": 383519
+   "summarySize": 383533
   }
  ]
 }
