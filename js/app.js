@@ -185,7 +185,10 @@
       "<p>" + esc(trackName(track)) + " · صفحات الكتاب " + esc(ch.pages) + "</p></div>";
 
     var items = "";
-    if (papers.summary) items += dlItem(papers.summary.title || "ملخص الباب (نسخة الطالب)", papers.summary.sub || "", papers.summary.file, papers.summary.size);
+    var sums = papers.summary ? (Array.isArray(papers.summary) ? papers.summary : [papers.summary]) : [];
+    sums.forEach(function (sm) {
+      items += dlItem(sm.title || "ملخص الباب (نسخة الطالب)", sm.sub || "", sm.file, sm.size);
+    });
     tests.forEach(function (t) {
       items += dlItem(t.title, t.sub || "", t.file, t.size);
     });
