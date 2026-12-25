@@ -257,8 +257,6 @@
     if (S.done) {
       html += '<div class="why"><b>التصحيح:</b> الإجابة الصحيحة (' + LETTERS[q.answer] + "). " + fmt(q.explain) + "</div>";
       if (q.note) html += '<div class="note-box"><b>ملاحظة:</b> ' + fmt(q.note) + "</div>";
-    } else if (q.note) {
-      html += '<div class="note-box"><b>ملاحظة:</b> ' + fmt(q.note) + "</div>";
     }
     return html + "</div>";
   }
