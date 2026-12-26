@@ -370,3 +370,17 @@ textarea.ans {
   .hero h1 { font-size: 28px; }
   .hero-photo { max-width: 460px; max-height: none; height: auto; margin: 0 auto 20px; }
 }
+
+/* ---------- قسم الصف الثاني الثانوي ---------- */
+.grp {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--teal);
+  margin: 18px 0 8px;
+}
+.grp::before {
+  content: ""; width: 4px; height: 16px; border-radius: 2px;
+  background: var(--teal-3);
+}
+.grp.teacher { color: var(--orange); }
+.grp.teacher::before { background: var(--orange); }
+.dl-item.teacher .dl-ico { background: #fdf0e3; color: var(--orange); }
