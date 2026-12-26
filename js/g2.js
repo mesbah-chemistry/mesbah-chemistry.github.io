@@ -6,7 +6,7 @@
     name: "الصف الثاني الثانوي",
     note: "كتاب واحد للعام والأزهر · على كل باب تقويم كامل، ونسخة لكل صف: تانية عام وتانية أزهر.",
     editions: [
-      { id: "student", label: "نسخة الطالب — الأسئلة فقط", cls: "", sub: "سؤالًا" },
+      { id: "student", label: "نسخة الطالب — بالأسئلة والإجابات", cls: "", sub: "سؤالًا بإجابته" },
       { id: "teacher", label: "نسخة المعلم — بالإجابات", cls: " teacher", sub: "سؤالًا بنموذج إجابته" }
     ],
     tracks: [
@@ -18,11 +18,11 @@
         ord: "الأول", title: "الحساب الكيميائي", pages: "19 – 21", count: 25,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 156245 },
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 274864 },
             teacher: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 274867 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 156290 },
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 274902 },
             teacher: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 274905 }
           }
         }
@@ -31,11 +31,11 @@
         ord: "الثاني", title: "بنية الذرة", pages: "37 – 39", count: 40,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 153527 },
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 265927 },
             teacher: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 265933 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 153560 },
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 265967 },
             teacher: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 265975 }
           }
         }
@@ -44,11 +44,11 @@
         ord: "الثالث", title: "الجدول الدوري وتصنيف العناصر", pages: "60 – 64", count: 74,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 201834 },
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 409117 },
             teacher: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 409126 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 201862 },
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 409155 },
             teacher: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 409161 }
           }
         }
