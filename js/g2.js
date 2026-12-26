@@ -1,10 +1,14 @@
-/* قسم الصف الثاني الثانوي: تقويم على كل باب — نسخة تانية عام ونسخة تانية أزهر */
+/* قسم الصف الثاني الثانوي: تقويم على كل باب — نسخة الطالب ونسخة المعلم، لتانية عام وتانية أزهر */
 (function () {
   "use strict";
 
   var G2 = {
     name: "الصف الثاني الثانوي",
     note: "كتاب واحد للعام والأزهر · على كل باب تقويم كامل، ونسخة لكل صف: تانية عام وتانية أزهر.",
+    editions: [
+      { id: "student", label: "نسخة الطالب — الأسئلة فقط", cls: "", sub: "سؤالًا" },
+      { id: "teacher", label: "نسخة المعلم — بالإجابات", cls: " teacher", sub: "سؤالًا بنموذج إجابته" }
+    ],
     tracks: [
       { id: "general", name: "تانية عام", long: "الصف الثاني الثانوي · تانية عام" },
       { id: "azhar", name: "تانية أزهر", long: "الصف الثاني الثانوي · تانية أزهر" }
@@ -13,22 +17,40 @@
       {
         ord: "الأول", title: "الحساب الكيميائي", pages: "19 – 21", count: 25,
         files: {
-          general: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 156245 },
-          azhar: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 156290 }
+          general: {
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 156245 },
+            teacher: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 274867 }
+          },
+          azhar: {
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 156290 },
+            teacher: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 274905 }
+          }
         }
       },
       {
         ord: "الثاني", title: "بنية الذرة", pages: "37 – 39", count: 40,
         files: {
-          general: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 153527 },
-          azhar: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 153560 }
+          general: {
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 153527 },
+            teacher: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 265933 }
+          },
+          azhar: {
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 153560 },
+            teacher: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 265975 }
+          }
         }
       },
       {
         ord: "الثالث", title: "الجدول الدوري وتصنيف العناصر", pages: "60 – 64", count: 74,
         files: {
-          general: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 201834 },
-          azhar: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 201862 }
+          general: {
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 201834 },
+            teacher: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-المعلم-بالإجابات.pdf", size: 409126 }
+          },
+          azhar: {
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 201862 },
+            teacher: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-المعلم-بالإجابات.pdf", size: 409161 }
+          }
         }
       }
     ]
@@ -42,12 +64,12 @@
 
   function kb(n) { return Math.round(n / 1024) + " ك.ب"; }
 
-  function dlItem(ch, t) {
-    var f = ch.files[t.id];
-    return '<a class="dl-item" href="' + encodeURI(f.file) + '" download>' +
+  function dlItem(ch, t, ed) {
+    var f = ch.files[t.id][ed.id];
+    return '<a class="dl-item' + ed.cls + '" href="' + encodeURI(f.file) + '" download>' +
       '<span class="dl-ico">PDF</span>' +
       '<span><span class="dl-name">تقويم الباب ' + esc(ch.ord) + ": " + esc(ch.title) + "</span>" +
-      '<span class="dl-sub">' + ch.count + " سؤالًا · صفحات الكتاب " + esc(ch.pages) + " · " + esc(t.name) + " · " + kb(f.size) + "</span></span>" +
+      '<span class="dl-sub">' + ch.count + " " + ed.sub + " · صفحات الكتاب " + esc(ch.pages) + " · " + esc(t.name) + " · " + kb(f.size) + "</span></span>" +
       '<span class="dl-go">تحميل</span></a>';
   }
 
@@ -56,10 +78,13 @@
       '<p class="sec-note">' + esc(G2.note) + "</p>";
     G2.tracks.forEach(function (t) {
       h += '<h2 class="sec" id="g2-' + t.id + '">' + esc(t.name) + "</h2>" +
-        '<p class="sec-note">' + esc(t.long) + " · تقويم على أبواب الكتاب الثلاثة (نسخة الطالب)</p>" +
-        '<div class="dl">';
-      G2.chapters.forEach(function (ch) { h += dlItem(ch, t); });
-      h += "</div>";
+        '<p class="sec-note">' + esc(t.long) + " · تقويم على أبواب الكتاب الثلاثة</p>";
+      G2.editions.forEach(function (ed) {
+        h += '<p class="grp' + ed.cls + '">' + esc(ed.label) + "</p>" +
+          '<div class="dl">';
+        G2.chapters.forEach(function (ch) { h += dlItem(ch, t, ed); });
+        h += "</div>";
+      });
     });
     return h;
   }
