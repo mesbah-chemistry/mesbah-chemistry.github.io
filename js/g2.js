@@ -17,10 +17,10 @@
         ord: "الأول", title: "الحساب الكيميائي", pages: "19 – 21", count: 25,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 274864 }
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-عام-نسخة-الطالب.pdf", size: 274333 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 274902 }
+            student: { file: "assets/papers/تقويم-الباب-الأول-تانية-أزهر-نسخة-الطالب.pdf", size: 274358 }
           }
         }
       },
@@ -28,10 +28,10 @@
         ord: "الثاني", title: "بنية الذرة", pages: "37 – 39", count: 40,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 265927 }
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-عام-نسخة-الطالب.pdf", size: 265400 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 265967 }
+            student: { file: "assets/papers/تقويم-الباب-الثاني-تانية-أزهر-نسخة-الطالب.pdf", size: 265428 }
           }
         }
       },
@@ -39,10 +39,10 @@
         ord: "الثالث", title: "الجدول الدوري وتصنيف العناصر", pages: "60 – 64", count: 74,
         files: {
           general: {
-            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 409117 }
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-عام-نسخة-الطالب.pdf", size: 408586 }
           },
           azhar: {
-            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 409155 }
+            student: { file: "assets/papers/تقويم-الباب-الثالث-تانية-أزهر-نسخة-الطالب.pdf", size: 408601 }
           }
         }
       }
