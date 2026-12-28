@@ -8,9 +8,9 @@
     group: { label: "نسخة المعلم — بالشرح والإجابات", cls: " teacher" },
     chapters: [
       {
-        ord: "الأول", title: "حالات المادة", lessons: 13, pages: "1–66", count: 155,
+        ord: "الأول", title: "حالات المادة", lessons: 13, pages: "1–66", count: 171,
         file: "assets/papers/مذكرة-شرح-الفصل-الأول-حالات-المادة-تانية-بكالوريا-نسخة-المعلم.pdf",
-        size: 9399450
+        size: 9763711
       },
       {
         ord: "الثاني", title: "التغير والاتزان في المادة", lessons: 13, pages: "68–138", count: 202,
