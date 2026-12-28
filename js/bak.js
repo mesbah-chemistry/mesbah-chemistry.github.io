@@ -1,31 +1,31 @@
-/* قسم تانية بكالوريا: مذكرة شرح الفصول الأربعة — نسخة الطالب بدون إجابات */
+/* قسم تانية بكالوريا: مذكرة شرح الفصول الأربعة — نسخة المعلم بالشرح والإجابات */
 (function () {
   "use strict";
 
   var BAK = {
     name: "تانية بكالوريا",
     note: "مذكرة شرح الكيمياء للصف الثاني الثانوي (نظام البكالوريا) · أربعة فصول، شرح كامل لكل درس مع الأشكال والرسوم والتدريبات بعد كل جزء.",
-    group: { label: "نسخة الطالب — بدون إجابات", cls: "" },
+    group: { label: "نسخة المعلم — بالشرح والإجابات", cls: " teacher" },
     chapters: [
       {
-        ord: "الأول", title: "حالات المادة", lessons: 13, pages: "1–66", count: 139,
-        file: "assets/papers/مذكرة-شرح-الفصل-الأول-حالات-المادة-تانية-بكالوريا-نسخة-الطالب.pdf",
-        size: 8545493
+        ord: "الأول", title: "حالات المادة", lessons: 13, pages: "1–66", count: 171,
+        file: "assets/papers/مذكرة-شرح-الفصل-الأول-حالات-المادة-تانية-بكالوريا-نسخة-المعلم.pdf",
+        size: 10171652
       },
       {
-        ord: "الثاني", title: "التغير والاتزان في المادة", lessons: 13, pages: "68–138", count: 150,
-        file: "assets/papers/مذكرة-شرح-الفصل-الثاني-التغير-والاتزان-تانية-بكالوريا-نسخة-الطالب.pdf",
-        size: 13370148
+        ord: "الثاني", title: "التغير والاتزان في المادة", lessons: 13, pages: "68–138", count: 202,
+        file: "assets/papers/مذكرة-شرح-الفصل-الثاني-التغير-والاتزان-تانية-بكالوريا-نسخة-المعلم.pdf",
+        size: 21020879
       },
       {
-        ord: "الثالث", title: "المواد غير العضوية", lessons: 11, pages: "1–62", count: 134,
-        file: "assets/papers/مذكرة-شرح-الفصل-الثالث-المواد-غير-العضوية-تانية-بكالوريا-نسخة-الطالب.pdf",
-        size: 11831265
+        ord: "الثالث", title: "المواد غير العضوية", lessons: 11, pages: "1–62", count: 168,
+        file: "assets/papers/مذكرة-شرح-الفصل-الثالث-المواد-غير-العضوية-تانية-بكالوريا-نسخة-المعلم.pdf",
+        size: 14623565
       },
       {
-        ord: "الرابع", title: "المركبات العضوية", lessons: 15, pages: "64–140", count: 144,
-        file: "assets/papers/مذكرة-شرح-الفصل-الرابع-المركبات-العضوية-تانية-بكالوريا-نسخة-الطالب.pdf",
-        size: 11559337
+        ord: "الرابع", title: "المركبات العضوية", lessons: 15, pages: "64–140", count: 192,
+        file: "assets/papers/مذكرة-شرح-الفصل-الرابع-المركبات-العضوية-تانية-بكالوريا-نسخة-المعلم.pdf",
+        size: 13905549
       }
     ]
   };
@@ -39,7 +39,7 @@
   function mb(n) { return (n / 1048576).toFixed(1) + " م.ب"; }
 
   function dlItem(ch) {
-    return '<a class="dl-item" href="' + encodeURI(ch.file) + '" download>' +
+    return '<a class="dl-item teacher" href="' + encodeURI(ch.file) + '" download>' +
       '<span class="dl-ico">PDF</span>' +
       '<span><span class="dl-name">مذكرة شرح الفصل ' + esc(ch.ord) + ": " + esc(ch.title) + "</span>" +
       '<span class="dl-sub">' + ch.lessons + " درسًا · صفحات الكتاب " + esc(ch.pages) + " · " + ch.count + " صفحة · " + mb(ch.size) + "</span></span>" +
