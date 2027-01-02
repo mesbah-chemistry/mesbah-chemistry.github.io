@@ -12,6 +12,13 @@
         size: 6150979
       },
       {
+        lesson: "الدرس الثاني",
+        title: "الألكانات: التسمية والتحضير والخواص",
+        file: "assets/videos/ch5-l2-alkanes.mp4",
+        seconds: 420,
+        size: 8956965
+      },
+      {
         lesson: "الدرس الثالث",
         title: "الألكينات: التسمية والتحضير والخواص",
         file: "assets/videos/ch5-l3-alkenes.mp4",
