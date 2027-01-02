@@ -28,9 +28,9 @@
       {
         lesson: "الدرس الرابع",
         title: "الألكاينات: التسمية والتحضير والخواص",
-        file: "assets/videos/ch5-l4-alkynes.mp4",
+        file: "assets/videos/ch5-l4-alkynes.mp4?v=2",
         seconds: 439,
-        size: 4975771
+        size: 11457903
       }
     ]
   };
